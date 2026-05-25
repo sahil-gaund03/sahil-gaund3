@@ -1,19 +1,30 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import FeaturedProjects from "@/components/FeaturedProjects";
+import AllProjects from "@/components/AllProjects";
+import GitHubAnalytics from "@/components/GitHubAnalytics";
+import Certifications from "@/components/Certifications";
+import Internships from "@/components/Internships";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <Hero />
-
-      {/* Placeholder sections for scroll-spy targets */}
-      <section id="about" className="min-h-screen" />
-      <section id="skills" className="min-h-screen" />
-      <section id="projects" className="min-h-screen" />
-      <section id="certifications" className="min-h-screen" />
-      <section id="experience" className="min-h-screen" />
-      <section id="contact" className="min-h-screen" />
+      <About />
+      <Skills />
+      <FeaturedProjects />
+      <AllProjects />
+      <GitHubAnalytics />
+      <Certifications />
+      <Internships />
+      <Contact />
+      <Footer />
     </>
   );
 }
+
