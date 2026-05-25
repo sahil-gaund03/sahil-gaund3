@@ -38,10 +38,10 @@ export default function GitHubAnalytics() {
             {"// GITHUB"}
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-white" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-            Analytics Dashboard
+            GitHub Analytics
           </h2>
           <p className="text-gray-400 mt-4 max-w-2xl text-lg">
-            A real-time overview of my development activity, contributions, and coding patterns across repositories.
+            An automated breakdown of my most frequently utilized programming languages and technology distributions across repositories.
           </p>
         </motion.div>
 
@@ -76,49 +76,13 @@ export default function GitHubAnalytics() {
         </motion.div>
 
         {/* Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-          {/* GitHub Stats Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all duration-300"
-          >
-            <h3 className="text-sm font-mono uppercase tracking-wider text-gray-500 mb-4">
-              GitHub Stats
-            </h3>
-            <img
-              src="https://github-readme-stats.vercel.app/api?username=sahil-gaund03&show_icons=true&theme=transparent&hide_border=true&title_color=22d3ee&text_color=9ca3af&icon_color=a855f7&bg_color=00000000"
-              alt="GitHub Stats"
-              className="w-full rounded-lg"
-              loading="lazy"
-            />
-          </motion.div>
-
-          {/* Streak Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-purple-500/20 transition-all duration-300"
-          >
-            <h3 className="text-sm font-mono uppercase tracking-wider text-gray-500 mb-4">
-              Streak Stats
-            </h3>
-            <img
-              src="https://github-readme-streak-stats.herokuapp.com/?user=sahil-gaund03&theme=transparent&hide_border=true&ring=22d3ee&fire=a855f7&currStreakLabel=22d3ee&sideLabels=9ca3af&dates=6b7280&background=00000000&currStreakNum=ffffff&sideNums=ffffff"
-              alt="GitHub Streak"
-              className="w-full rounded-lg"
-              loading="lazy"
-            />
-          </motion.div>
-
+        <div className="mt-10 flex justify-center">
           {/* Top Languages */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-cyan-500/20 transition-all duration-300"
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="bg-white/[0.03] border border-white/10 rounded-2xl p-8 hover:border-cyan-500/20 transition-all duration-300 w-full max-w-2xl"
           >
             <h3 className="text-sm font-mono uppercase tracking-wider text-gray-500 mb-6">
               Top Languages
@@ -135,30 +99,12 @@ export default function GitHubAnalytics() {
                       className={`h-full rounded-full bg-gradient-to-r ${lang.color}`}
                       initial={{ width: 0 }}
                       animate={isInView ? { width: `${lang.percent}%` } : { width: 0 }}
-                      transition={{ duration: 1, delay: 0.6 + i * 0.1, ease: "easeOut" }}
+                      transition={{ duration: 1, delay: 0.4 + i * 0.1, ease: "easeOut" }}
                     />
                   </div>
                 </div>
               ))}
             </div>
-          </motion.div>
-
-          {/* Contribution Graph */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-purple-500/20 transition-all duration-300"
-          >
-            <h3 className="text-sm font-mono uppercase tracking-wider text-gray-500 mb-4">
-              Contribution Graph
-            </h3>
-            <img
-              src="https://github-readme-stats.vercel.app/api/top-langs/?username=sahil-gaund03&layout=compact&theme=transparent&hide_border=true&title_color=22d3ee&text_color=9ca3af&bg_color=00000000"
-              alt="Top Languages"
-              className="w-full rounded-lg"
-              loading="lazy"
-            />
           </motion.div>
         </div>
 
