@@ -26,10 +26,53 @@ const itemVariants: Variants = {
   },
 };
 
+const ROLES = [
+  "Full Stack Developer",
+  "AI Enthusiast",
+  "Frontend Developer",
+  "Tech Explorer"
+];
+
 export default function Hero() {
   const [typedText, setTypedText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const controls = useAnimation();
+
+  // --- Dynamic cycling role typewriter ---
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [currentRoleText, setCurrentRoleText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    const fullText = ROLES[roleIndex];
+    
+    const tick = () => {
+      if (!isDeleting) {
+        // Typing
+        setCurrentRoleText(fullText.substring(0, currentRoleText.length + 1));
+        if (currentRoleText === fullText) {
+          // Wait before deleting
+          timer = setTimeout(() => setIsDeleting(true), 1500);
+          return;
+        }
+      } else {
+        // Deleting
+        setCurrentRoleText(fullText.substring(0, currentRoleText.length - 1));
+        if (currentRoleText === "") {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % ROLES.length);
+          return;
+        }
+      }
+      
+      const speed = isDeleting ? 45 : 100;
+      timer = setTimeout(tick, speed);
+    };
+
+    timer = setTimeout(tick, isDeleting ? 45 : 100);
+    return () => clearTimeout(timer);
+  }, [currentRoleText, isDeleting, roleIndex]);
 
   // --- Typing effect ---
   useEffect(() => {
@@ -178,9 +221,10 @@ export default function Hero() {
         {/* Role subtitle */}
         <motion.p
           variants={itemVariants}
-          className="text-xl md:text-2xl text-gray-400 font-light mt-4 font-['Space_Grotesk']"
+          className="text-xl md:text-2xl text-cyan-400 font-light mt-4 font-['Space_Grotesk'] h-[36px] flex items-center justify-center"
         >
-          AI &amp; Machine Learning Developer
+          <span>{currentRoleText}</span>
+          <span className="inline-block w-[2px] h-[20px] bg-cyan-400 ml-1 animate-[pulse_1s_infinite] align-middle" />
         </motion.p>
 
         {/* Tagline */}
